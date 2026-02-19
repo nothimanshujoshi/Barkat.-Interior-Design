@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barkat Interiors | Soulful Homes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- STRICT BRAND COLOR PALETTE --- */
+        :root {
+            --sage: #A8BBA3;
+            --olive: #7A8F6B;
+            --beige: #F5F1EA;
+            --brown: #6B4F3A;
+            --white: #FAFAF8;
+            --nav-height: 90px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--brown);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, h5, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            color: var(--brown);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- ANIMATIONS & UTILS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            background-color: var(--olive);
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--olive);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--olive);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brown);
+            border-color: var(--brown);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brown);
+            color: var(--white);
+        }
+
+        .section-padding {
+            padding: 120px 5%;
+        }
+
+        @media(min-width: 768px) {
+            .section-padding { padding: 160px 10%; }
+        }
+
+        /* --- 1. CRISP GLASS NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            background: rgba(250, 250, 248, 0.85); /* Clean white transparency */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(168, 187, 163, 0.2); 
+            transition: all 0.4s ease;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            color: var(--olive);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            transition: color 0.3s;
+            color: var(--brown);
+        }
+
+        .nav-links a:hover { color: var(--olive); }
+        
+        @media(min-width: 768px) {
+            .navbar { padding: 0 10%; }
+            .nav-links { display: flex; }
+        }
+
+        /* --- 2. HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Clean, rich dark overlay for crisp text readability */
+            background: linear-gradient(to bottom, rgba(107, 79, 58, 0.2), rgba(107, 79, 58, 0.5));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+            margin-top: 50px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 7vw, 6.5rem);
+            color: var(--white);
+            margin-bottom: 24px;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--beige);
+            margin-bottom: 45px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- 3. SCROLLING MARQUEE --- */
+        .marquee {
+            background-color: var(--olive);
+            color: var(--beige);
+            padding: 24px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            display: flex;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: scroll 25s linear infinite;
+        }
+
+        .marquee span {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            margin: 0 40px;
+            text-transform: uppercase;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- 4. ABOUT SECTION --- */
+        .about-section {
+            background-color: var(--white);
+        }
+
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media(min-width: 900px) {
+            .split-layout { grid-template-columns: 5fr 6fr; gap: 100px; }
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 200px 200px 0 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(107, 79, 58, 0.08); /* Clean shadow */
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 30px;
+            color: var(--brown);
+            line-height: 1.1;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: var(--brown);
+            opacity: 0.85;
+        }
+
+        /* --- 5. SERVICES (STICKY CARDS) --- */
+        .services-section {
+            background-color: var(--beige);
+            padding-bottom: 200px;
+        }
+        
+        .services-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .services-header h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--olive);
+        }
+
+        .cards-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .service-card {
+            position: sticky;
+            border-radius: 30px;
+            padding: 60px 50px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(107, 79, 58, 0.05); /* Clean drop shadow */
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        /* Clean solid colors for cards */
+        .service-card:nth-child(1) { 
+            top: 15vh; 
+            background-color: var(--white); 
+            color: var(--brown);
+            border: 1px solid rgba(168, 187, 163, 0.3);
+        }
+        .service-card:nth-child(2) { 
+            top: 18vh; 
+            background-color: var(--sage); 
+            color: var(--brown);
+        }
+        .service-card:nth-child(3) { 
+            top: 21vh; 
+            background-color: var(--olive); 
+            color: var(--white);
+        }
+
+        .service-card h3 { 
+            font-size: 2.2rem; 
+            color: inherit;
+        }
+        
+        .service-card p { 
+            font-size: 1.1rem; 
+            opacity: 0.9; 
+            line-height: 1.8;
+        }
+
+        /* --- 6. PORTFOLIO (MODERN GRID) --- */
+        .portfolio-section {
+            background-color: var(--white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        @media(min-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-auto-rows: 400px;
+            }
+            .grid-item-wide { grid-column: span 2; }
+            .grid-item-tall { grid-row: span 2; }
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(107, 79, 58, 0.4); /* Clean brown overlay */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .portfolio-item:hover img { transform: scale(1.08); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        .portfolio-overlay h3 {
+            color: var(--white);
+            font-size: 2rem;
+            transform: translateY(20px);
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay h3 { transform: translateY(0); }
+
+        /* --- 7. DESIGN PHILOSOPHY --- */
+        .philosophy {
+            background-color: var(--brown);
+            color: var(--beige);
+            text-align: center;
+            padding: 160px 20px;
+        }
+
+        .philosophy h2 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            max-width: 1100px;
+            margin: 0 auto;
+            line-height: 1.2;
+            color: var(--beige);
+        }
+
+        /* --- 8. WHY CHOOSE US --- */
+        .why-section {
+            background-color: var(--beige);
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            margin-top: 70px;
+        }
+
+        @media(min-width: 768px) {
+            .why-us-grid { grid-template-columns: repeat(2, 1fr); gap: 80px; }
+        }
+
+        .feature {
+            border-left: 2px solid var(--olive);
+            padding-left: 30px;
+        }
+
+        .feature h4 {
+            font-size: 1.4rem;
+            color: var(--olive);
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+
+        .feature p {
+            color: var(--brown);
+            opacity: 0.8;
+        }
+
+        /* --- 9. TESTIMONIALS SLIDER --- */
+        .testimonials {
+            background-color: var(--white);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 50px;
+            scrollbar-width: none;
+        }
+        .slider-wrapper::-webkit-scrollbar { display: none; }
+
+        .testimonial-card {
+            min-width: 320px;
+            max-width: 450px;
+            background: var(--sage);
+            color: var(--brown);
+            padding: 50px;
+            border-radius: 40px 40px 40px 0;
+            scroll-snap-align: start;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-card h5 {
+            color: var(--brown);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* --- 10. CONTACT --- */
+        .contact-section {
+            background-color: var(--beige);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--sage);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--brown);
+            outline: none;
+            transition: border-color 0.4s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-bottom-color: var(--olive);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-info a {
+            color: var(--olive);
+            transition: color 0.3s;
+        }
+        .contact-info a:hover { color: var(--sage); }
+
+        /* --- 11. FOOTER --- */
+        .footer {
+            background-color: var(--brown);
+            color: var(--beige);
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        .footer h3 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--beige);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--sage);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--white); }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--sage);
+            margin-top: 60px;
+            border-top: 1px solid rgba(168, 187, 163, 0.2);
+            padding-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo serif">Barkat.</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <h1>Spaces That Heal.</h1>
+            <p>Designing homes that breathe, comfort, and connect with your soul.</p>
+            <a href="#work" class="btn">View Projects</a>
+        </div>
+    </header>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>Soulful Interiors</span> • 
+            <span>Healing Spaces</span> • 
+            <span>Artistic Walls</span> • 
+            <span>Bespoke Homes</span> • 
+            <span>Soulful Interiors</span> • 
+            <span>Healing Spaces</span> • 
+            <span>Artistic Walls</span> • 
+            <span>Bespoke Homes</span>
+        </div>
+        <div class="marquee-content">
+            <span>Soulful Interiors</span> • 
+            <span>Healing Spaces</span> • 
+            <span>Artistic Walls</span> • 
+            <span>Bespoke Homes</span> • 
+            <span>Soulful Interiors</span> • 
+            <span>Healing Spaces</span> • 
+            <span>Artistic Walls</span> • 
+            <span>Bespoke Homes</span>
+        </div>
+    </div>
+
+    <section id="about" class="about-section section-padding split-layout">
+        <div class="about-img reveal">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1000&auto=format&fit=crop" alt="Calming Interior Space">
+        </div>
+        <div class="about-text reveal">
+            <h2>Homes that feel,<br>not just look.</h2>
+            <p>At Barkat Interiors, we believe your environment shapes your internal state. Our boutique design studio focuses on creating emotional design—spaces crafted to ground you, bring peace to your mind, and foster a calm lifestyle.</p>
+            <p>We avoid flashy luxury, focusing instead on organic curves, natural light, and bespoke personalized interiors that truly reflect the soul of the people living inside.</p>
+        </div>
+    </section>
+
+    <section id="services" class="services-section section-padding">
+        <div class="services-header reveal">
+            <h2>Our Expertise</h2>
+            <p style="color: var(--brown); margin-top: 15px; font-size: 1.1rem;">Tailored approaches for a calm, connected home.</p>
+        </div>
+        <div class="cards-container">
+            <div class="service-card reveal">
+                <h3 class="serif">01. Bespoke Interiors</h3>
+                <p>Custom-designed spatial planning focusing on natural light, soft textures, and earthy palettes. We curate furniture and decor that perfectly blend functionality with deep comfort.</p>
+            </div>
+            <div class="service-card reveal">
+                <h3 class="serif">02. Artistic Wall Design</h3>
+                <p>We transform blank canvases into textured stories. Using limewash, organic plaster, and curated artwork, our walls add depth, warmth, and character to your living areas.</p>
+            </div>
+            <div class="service-card reveal">
+                <h3 class="serif">03. Home Transformation</h3>
+                <p>A holistic redesign of your existing layout to improve flow and energy. This is a complete healing of your space, removing harsh angles and introducing organic, breathable aesthetics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="portfolio-section section-padding">
+        <div class="reveal">
+            <h2 style="font-size: clamp(2.5rem, 5vw, 4rem); color: var(--olive);">Selected Works</h2>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item grid-item-tall reveal">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop" alt="The Sage Retreat">
+                <div class="portfolio-overlay">
+                    <h3 class="serif">The Sage Retreat</h3>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=800&auto=format&fit=crop" alt="Earthy Minimal">
+                <div class="portfolio-overlay">
+                    <h3 class="serif">Earthy Minimal</h3>
+                </div>
+            </div>
+            <div class="portfolio-item grid-item-wide reveal">
+                <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg" alt="Wabi-Sabi Villa">
+                <div class="portfolio-overlay">
+                    <h3 class="serif">Wabi-Sabi Villa</h3>
+                </div>
+            </div>
+            <div class="portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop" alt="Textured Haven">
+                <div class="portfolio-overlay">
+                    <h3 class="serif">Textured Haven</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="philosophy reveal">
+        <h2 class="serif">"We don’t just design spaces, we design how you feel in them."</h2>
+    </section>
+
+    <section class="why-section section-padding">
+        <h2 class="serif reveal" style="font-size: clamp(2.5rem, 5vw, 4rem); color: var(--olive);">Why Barkat?</h2>
+        <div class="why-us-grid">
+            <div class="feature reveal">
+                <h4>Emotional Design Approach</h4>
+                <p>We prioritize how a room makes you feel, utilizing the psychology of color and light to create environments that lower stress and induce calmness.</p>
+            </div>
+            <div class="feature reveal">
+                <h4>Personalized Work</h4>
+                <p>No two homes are the same. We dive deep into your lifestyle to create bespoke spaces that act as a true reflection of your personal journey.</p>
+            </div>
+            <div class="feature reveal">
+                <h4>Calm & Functional Spaces</h4>
+                <p>Aesthetics shouldn't compromise daily life. We balance beautiful, organic layouts with high-functioning spatial planning for effortless living.</p>
+            </div>
+            <div class="feature reveal">
+                <h4>Attention to Detail</h4>
+                <p>From the subtle curvature of a doorway to the tactile feel of your living room fabrics, our meticulous curation ensures nothing is overlooked.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials section-padding">
+        <h2 class="serif reveal" style="font-size: clamp(2.5rem, 5vw, 4rem); color: var(--olive); margin-bottom: 60px;">Words of Comfort</h2>
+        <div class="slider-wrapper reveal">
+            <div class="testimonial-card">
+                <p>"Walking into our newly designed home feels like taking a deep breath. Barkat Interiors completely understood our need for a sanctuary."</p>
+                <h5>— ANANYA S.</h5>
+            </div>
+            <div class="testimonial-card">
+                <p>"The artistic wall textures and the soft sage palette transformed our chaotic apartment into a grounded, peaceful retreat."</p>
+                <h5>— ROHAN M.</h5>
+            </div>
+            <div class="testimonial-card">
+                <p>"They don't just decorate; they heal the space. The organic curves and lack of sharp edges make our home feel incredibly safe and warm."</p>
+                <h5>— PRIYA & KABIR</h5>
+            </div>
+            <div class="testimonial-card">
+                <p>"Professional, empathetic, and exceptionally talented. The bespoke furniture selection perfectly matched the emotional brief we gave them."</p>
+                <h5>— THE VERMA FAMILY</h5>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section section-padding split-layout">
+        <div class="contact-info reveal">
+            <h2 class="serif" style="font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.1;">Let’s create your sanctuary.</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1rem; opacity: 0.9;">Ready to turn your house into a soulful home? Reach out to discuss your space.</p>
+            
+            <p><strong>Phone / WhatsApp:</strong><br> <a href="https://wa.me/917888445485" target="_blank">+91 7888445485</a></p>
+            <p><strong>Location:</strong><br> Haryana (132001)</p>
+            <p><strong>Email:</strong><br> <a href="mailto:hello@barkatinteriors.com">hello@barkatinteriors.com</a></p>
+            
+            <div style="margin-top: 30px;">
+                <a href="https://wa.me/917888445485" target="_blank" class="btn btn-outline">Message on WhatsApp</a>
+            </div>
+        </div>
+        
+        <div class="reveal">
+            <form class="contact-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Tell us about your space..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h3 class="serif">Barkat Interiors.</h3>
+        <p style="font-size: 1.1rem; opacity: 0.8;">Turning houses into soulful homes.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#work">Portfolio</a>
+        </div>
+        <p class="copyright">&copy; <script>document.write(new Date().getFullYear())</script> Barkat Interiors. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth Scroll Setup for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Intersection Observer for Scroll Animations
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+
+            // Clean Glass Navbar effect on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if(window.scrollY > 50) {
+                    navbar.style.background = 'rgba(250, 250, 248, 0.98)';
+                    navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.03)';
+                } else {
+                    navbar.style.background = 'rgba(250, 250, 248, 0.85)';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
